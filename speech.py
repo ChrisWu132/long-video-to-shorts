@@ -119,8 +119,10 @@ def remap_words(words, keeps, t0, corrections, keep_fillers=False, drop=()):
         # Whisper stretches a word across a neighbouring pause, so place it where most of it survived
         ws, we = w["s"] - t0, w["e"] - t0
         s, e, at = max(spans, key=lambda k: min(we, k[1]) - max(ws, k[0]))
-        if min(we, e) - max(ws, s) > 0:
-            start = at + max(ws, s) - s
+        if spans[0][0] <= we and ws <= spans[-1][1]:  # a short word inside a cut pause was still said: keep it at the seam
+            if min(we, e) - max(ws, s) <= 0:
+                s, e, at = min(spans, key=lambda k: max(k[0] - we, ws - k[1], 0))
+            start = at + min(max(ws, s), e) - s
             out.append({"w": w["w"], "s": start, "e": max(at + min(we, e) - s, start + 0.08)})
     for wrong, right in corrections.items():
         key = [norm(x) for x in wrong.split()]
@@ -165,13 +167,13 @@ Style: C,Arial,78,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,-1,0,0,0,100,100,0
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines, groups = [], chunks([{**w, "w": re.sub(r"[{}\\]", "", w["w"])} for w in words])
-    for g, nxt in zip(groups, groups[1:] + [None]):
+    for n, (g, nxt) in enumerate(zip(groups, groups[1:] + [None])):
         end = g[-1]["e"] + 0.35
         if nxt:
             end = min(end, nxt[0]["s"])
         for i, w in enumerate(g):
             s = w["s"] if i else g[0]["s"]
-            if s < 0.3:
+            if n == 0 and i == 0 and s < 0.3:
                 s = 0  # the first frame already carries the hook
             e = g[i + 1]["s"] if i + 1 < len(g) else end
             if e - s < 0.01:
