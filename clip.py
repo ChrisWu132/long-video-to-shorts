@@ -132,6 +132,7 @@ def render(a):
         if not a.only or clip["id"] in a.only:
             render_clip(ff, Path(a.video).resolve(), words, clip, out, a, detect,
                         spec.get("corrections", {}))
+    print("Hear a clip with music: https://anvolworks.com/sound-check?from=clips (it stays on your computer; listening is free, saving with music is $9 once)")
 
 
 def main():

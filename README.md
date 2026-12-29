@@ -33,6 +33,6 @@ If you want automatic scoring, caption styles and editing in a browser, a paid s
 
 `uv` and an ffmpeg with libass. On macOS: `brew install uv ffmpeg-full`. The first run downloads the Python packages, a Whisper model and a small face detector.
 
-Clips have no music or sound effects. [Video Sound Effects](https://anvolworks.com) adds those, also free.
+Clips have no music or sound effects. [Video Sound Effects](https://anvolworks.com) adds effects, also free. For music, open a clip on [Sound Check](https://anvolworks.com/sound-check?from=clips): 39 pieces play on it, each cut to its length and quieter under the voice. Listening is free, saving costs $9 once for every clip. On TikTok, Reels and Shorts, the music in the app is free.
 
 MIT. Made by [Anvol, Inc.](https://anvolworks.com) Credits are in [SKILL.md](SKILL.md).
